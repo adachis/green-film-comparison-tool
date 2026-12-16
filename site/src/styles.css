@@ -1,4 +1,4 @@
-/* Prompt vs. Camera — built on the Nature Design System (Grove theme).
+/* Prompt vs. Production — built on the Nature Design System (Grove theme).
    Token names follow the system.  Two additions: a dark theme derived from the same seeds,
    and chart colors (teal for AI, amber for conventional) chosen to pass colorblind checks,
    because the system's own teal reads too gray as a chart mark. */
@@ -79,8 +79,6 @@ table{border-collapse:collapse;width:100%}
 .band-ink{background:var(--nt-surface-ink);color:var(--nt-text-inverse)}
 .band-ink h1,.band-ink h2,.band-ink h3,.band-ink h4{color:var(--nt-text-inverse)}
 .band-soft{background:var(--nt-surface-soft)}
-.kicker{display:inline-flex;gap:0 14px;align-items:center;font-family:var(--nt-font-display);font-size:var(--nt-fs-body);letter-spacing:var(--nt-tracking-label);text-transform:uppercase;color:var(--nt-text-heading)}
-.band-ink .kicker{color:var(--nt-text-inverse)}
 .label{font-size:var(--nt-fs-micro);font-weight:600;letter-spacing:var(--nt-tracking-label);text-transform:uppercase;color:var(--nt-text-muted)}
 .band-ink .label{color:var(--nt-text-inverse-muted)}
 .upper{text-transform:uppercase}
@@ -95,8 +93,8 @@ table{border-collapse:collapse;width:100%}
 .site-nav{display:flex;flex-wrap:wrap;gap:8px 28px}
 .site-nav a{font-size:var(--nt-fs-small);font-weight:500;letter-spacing:var(--nt-tracking-label);text-transform:uppercase;opacity:.8}
 .hero{padding-block:40px 90px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end}
-.hero h1{font-size:var(--nt-fs-display-1);line-height:1.02;font-weight:400;text-transform:uppercase;letter-spacing:-0.01em;margin-block:18px 26px}
-.hero h1 .fade{background:linear-gradient(90deg,var(--nt-text-inverse),color-mix(in oklab,var(--nt-text-inverse) 45%,var(--nt-surface-ink)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1{font-size:var(--nt-fs-display-1);line-height:1.02;font-weight:400;text-transform:uppercase;letter-spacing:-0.01em;margin-block:0 26px}
+.hero h1 .fade{color:var(--nt-accent)}
 .hero-sub{font-size:20px;line-height:1.5;max-width:34ch;color:var(--nt-text-inverse-muted)}
 .hero-stat{border-top:1px solid var(--nt-border-inverse);padding-top:22px;display:grid;gap:18px}
 .hero-fig{font-family:var(--nt-font-display);font-weight:700;font-size:56px;line-height:1;color:var(--nt-text-inverse)}
@@ -106,7 +104,7 @@ table{border-collapse:collapse;width:100%}
 
 /* Section headings */
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px;margin-bottom:56px}
-.sec-head h2{font-size:var(--nt-fs-h2);text-transform:uppercase;margin-top:14px;max-width:18ch}
+.sec-head h2{font-size:var(--nt-fs-h2);text-transform:uppercase;max-width:18ch}
 .sec-head p{max-width:46ch}
 
 /* Calculator */

@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Prompt vs. Camera">
+<meta property="og:title" content="Prompt vs. Production">
 <meta property="og:description" content="Film and generative AI both have a significant carbon, energy, water, and financial cost.  This tool can help you compare those costs in specific scenarios and understand the nuances of the impact.">
-<meta property="og:url" content="https://pvc.logira.cc/">
+<meta property="og:url" content="https://pvp.logira.co/">
 <meta name="twitter:card" content="summary">
-<link rel="canonical" href="https://pvc.logira.cc/">
+<link rel="canonical" href="https://pvp.logira.co/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23374836'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%2377a32a' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f9fbf3'/%3E%3C/svg%3E">
-<title>Prompt vs. Camera</title>
+<title>Prompt vs. Production</title>
 <meta name="description" content="Film and generative AI both have a significant carbon, energy, water, and financial cost.  This tool can help you compare those costs in specific scenarios and understand the nuances of the impact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap">
-<style>/* Prompt vs. Camera — built on the Nature Design System (Grove theme).
+<style>/* Prompt vs. Production — built on the Nature Design System (Grove theme).
    Token names follow the system.  Two additions: a dark theme derived from the same seeds,
    and chart colors (teal for AI, amber for conventional) chosen to pass colorblind checks,
    because the system's own teal reads too gray as a chart mark. */
@@ -96,8 +96,6 @@ table{border-collapse:collapse;width:100%}
 .band-ink{background:var(--nt-surface-ink);color:var(--nt-text-inverse)}
 .band-ink h1,.band-ink h2,.band-ink h3,.band-ink h4{color:var(--nt-text-inverse)}
 .band-soft{background:var(--nt-surface-soft)}
-.kicker{display:inline-flex;gap:0 14px;align-items:center;font-family:var(--nt-font-display);font-size:var(--nt-fs-body);letter-spacing:var(--nt-tracking-label);text-transform:uppercase;color:var(--nt-text-heading)}
-.band-ink .kicker{color:var(--nt-text-inverse)}
 .label{font-size:var(--nt-fs-micro);font-weight:600;letter-spacing:var(--nt-tracking-label);text-transform:uppercase;color:var(--nt-text-muted)}
 .band-ink .label{color:var(--nt-text-inverse-muted)}
 .upper{text-transform:uppercase}
@@ -112,8 +110,8 @@ table{border-collapse:collapse;width:100%}
 .site-nav{display:flex;flex-wrap:wrap;gap:8px 28px}
 .site-nav a{font-size:var(--nt-fs-small);font-weight:500;letter-spacing:var(--nt-tracking-label);text-transform:uppercase;opacity:.8}
 .hero{padding-block:40px 90px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end}
-.hero h1{font-size:var(--nt-fs-display-1);line-height:1.02;font-weight:400;text-transform:uppercase;letter-spacing:-0.01em;margin-block:18px 26px}
-.hero h1 .fade{background:linear-gradient(90deg,var(--nt-text-inverse),color-mix(in oklab,var(--nt-text-inverse) 45%,var(--nt-surface-ink)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1{font-size:var(--nt-fs-display-1);line-height:1.02;font-weight:400;text-transform:uppercase;letter-spacing:-0.01em;margin-block:0 26px}
+.hero h1 .fade{color:var(--nt-accent)}
 .hero-sub{font-size:20px;line-height:1.5;max-width:34ch;color:var(--nt-text-inverse-muted)}
 .hero-stat{border-top:1px solid var(--nt-border-inverse);padding-top:22px;display:grid;gap:18px}
 .hero-fig{font-family:var(--nt-font-display);font-weight:700;font-size:56px;line-height:1;color:var(--nt-text-inverse)}
@@ -123,7 +121,7 @@ table{border-collapse:collapse;width:100%}
 
 /* Section headings */
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px;margin-bottom:56px}
-.sec-head h2{font-size:var(--nt-fs-h2);text-transform:uppercase;margin-top:14px;max-width:18ch}
+.sec-head h2{font-size:var(--nt-fs-h2);text-transform:uppercase;max-width:18ch}
 .sec-head p{max-width:46ch}
 
 /* Calculator */
@@ -329,7 +327,7 @@ details.more[open]>summary::before{content:"–"}
 <header class="band-ink">
   <div class="wrap">
     <div class="site-head">
-      <span class="wordmark">Prompt vs. Camera</span>
+      <span class="wordmark">Prompt vs. Production</span>
       <nav class="site-nav" aria-label="Sections">
         <a href="#calculator">Cost Calculator</a>
         <a href="#scenes">Scene Breakdown</a>
@@ -340,8 +338,7 @@ details.more[open]>summary::before{content:"–"}
     </div>
     <div class="hero">
       <div>
-        <span class="kicker"><span aria-hidden="true">[</span>Carbon, water, and cost<span aria-hidden="true">]</span></span>
-        <h1>Prompt vs. <span class="fade">camera</span></h1>
+        <h1>Prompt vs. <span class="fade">production</span></h1>
         <p class="hero-sub">This tool lets you compare the environmental and financial costs of using top generative AI models to do the same work as a traditional film production.  Comparisons are made using real global production data and the median estimated costs of AI-generated video.</p>
       </div>
       <div class="hero-stat">
@@ -363,7 +360,6 @@ details.more[open]>summary::before{content:"–"}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="kicker"><span aria-hidden="true">[</span>Calculator<span aria-hidden="true">]</span></span>
           <h2>Make it both ways</h2>
         </div>
         <p>Pick what you're making and we'll compare shooting it for real against generating the same finished video with AI.  Every number shows its likely range.</p>
@@ -420,7 +416,6 @@ details.more[open]>summary::before{content:"–"}
         </div>
 
         <aside class="results" aria-live="polite" aria-labelledby="verdict">
-          <span class="kicker"><span aria-hidden="true">[</span>Result<span aria-hidden="true">]</span></span>
           <p class="compare-line" id="compareLine"></p>
           <p class="verdict" id="verdict"></p>
           <p class="verdict-sub" id="verdictSub"></p>
@@ -446,7 +441,6 @@ details.more[open]>summary::before{content:"–"}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="kicker"><span aria-hidden="true">[</span>Scenes<span aria-hidden="true">]</span></span>
           <h2>Scene by scene</h2>
         </div>
         <p>Some scenes are expensive to shoot, and some cost almost nothing extra.  Each comparison here only counts what the scene adds to a shoot that's already happening, using the AI model you picked above.  The badge shows the lowest-carbon way to get the shot, or says it's too close to call when the likely ranges overlap too much to tell.</p>
@@ -459,7 +453,6 @@ details.more[open]>summary::before{content:"–"}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="kicker"><span aria-hidden="true">[</span>Access<span aria-hidden="true">]</span></span>
           <h2>Anyone can generate.  Few people can shoot.</h2>
         </div>
       </div>
@@ -499,7 +492,6 @@ details.more[open]>summary::before{content:"–"}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="kicker"><span aria-hidden="true">[</span>In practice<span aria-hidden="true">]</span></span>
           <h2>How AI filmmaking actually works</h2>
         </div>
         <p>Nobody generates a shot just once.  How many takes a production throws away changes the answer more than which model it uses.</p>
@@ -579,7 +571,6 @@ details.more[open]>summary::before{content:"–"}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="kicker"><span aria-hidden="true">[</span>Method<span aria-hidden="true">]</span></span>
           <h2>How the numbers work</h2>
         </div>
         <p>No AI video company publishes energy usage per clip, so the AI side is always an estimate.  Here's what those estimates are based on.</p>
@@ -646,7 +637,7 @@ details.more[open]>summary::before{content:"–"}
 
 <footer class="band-ink">
   <div class="wrap site-foot">
-    <span class="wordmark">Prompt vs. Camera</span>
+    <span class="wordmark">Prompt vs. Production</span>
     <span class="muted">Research as of September 25, 2026.  These are estimates, not disclosures.</span>
   </div>
 </footer>
@@ -957,7 +948,7 @@ const DATA = {
     { t: "Sustainable Entertainment Alliance, Carbon Emissions of Film and Television Production 2023–2024", u: "https://cdn.sanity.io/files/pkrr84s9/production/911be83931fb506a487855de55145557aa363603.pdf" },
     { t: "WIPO, global film production count for 2024", u: "https://www.wipo.int/en/web/global-innovation-index/w/blogs/2026/lights-camera-records-global-film-production" },
     { t: "Ampere Analysis, global content spend", u: "https://www.ampereanalysis.com/insight/global-content-investment-to-hit-255bn-in-2026-as-streamers-cement-market-leadership" },
-    { t: "Our estimate of global film and TV production emissions", u: "https://github.com/adachis/green-film-comparison-tool/blob/prompt-vs-camera/research/streams/K_global_production_footprint.md" },
+    { t: "Our estimate of global film and TV production emissions", u: "https://github.com/adachis/green-film-comparison-tool/blob/main/research/streams/K_global_production_footprint.md" },
     { t: "Wan 2.1 and Wan 2.2 computational-efficiency tables", u: "https://github.com/Wan-Video/Wan2.1" },
     { t: "Artificial Analysis, text-to-video arena leaderboard", u: "https://artificialanalysis.ai/video/leaderboard/text-to-video" },
     { t: "The Spinoff, how Wētā rendered Avatar: The Way of Water in the cloud (2022)", u: "https://thespinoff.co.nz/business/08-12-2022/like-seeing-the-first-images-from-the-moon-how-weta-gave-avatar-2-its-visual-wow-factor" },
@@ -971,8 +962,8 @@ const DATA = {
     { t: "FAOSTAT, emissions totals (enteric fermentation)", u: "https://www.fao.org/faostat/en/#data/GT" },
     { t: "McKinsey and Global Fashion Agenda, Fashion on Climate (2020)", u: "https://globalfashionagenda.org/wp-content/uploads/2022/09/Fashion-on-Climate-Report-2020.pdf" },
     { t: "US Energy Information Administration, how much electricity an American home uses", u: "https://www.eia.gov/tools/faqs/faq.php?id=97&t=3" },
-    { t: "Our energy measurements of five open models on a base M4 Mac mini", u: "https://github.com/adachis/green-film-comparison-tool/blob/prompt-vs-camera/research/streams/J_mac_mini_measurements.md" },
-    { t: "Full research streams, calculations, and timing data", u: "https://github.com/adachis/green-film-comparison-tool/tree/prompt-vs-camera/research" },
+    { t: "Our energy measurements of five open models on a base M4 Mac mini", u: "https://github.com/adachis/green-film-comparison-tool/blob/main/research/streams/J_mac_mini_measurements.md" },
+    { t: "Full research streams, calculations, and timing data", u: "https://github.com/adachis/green-film-comparison-tool/tree/main/research" },
   ],
 
   /* ---------- Cost context ---------- */

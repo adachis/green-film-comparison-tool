@@ -304,7 +304,7 @@ const DATA = {
     { t: "Sustainable Entertainment Alliance, Carbon Emissions of Film and Television Production 2023–2024", u: "https://cdn.sanity.io/files/pkrr84s9/production/911be83931fb506a487855de55145557aa363603.pdf" },
     { t: "WIPO, global film production count for 2024", u: "https://www.wipo.int/en/web/global-innovation-index/w/blogs/2026/lights-camera-records-global-film-production" },
     { t: "Ampere Analysis, global content spend", u: "https://www.ampereanalysis.com/insight/global-content-investment-to-hit-255bn-in-2026-as-streamers-cement-market-leadership" },
-    { t: "Our estimate of global film and TV production emissions", u: "https://github.com/adachis/green-film-comparison-tool/blob/prompt-vs-camera/research/streams/K_global_production_footprint.md" },
+    { t: "Our estimate of global film and TV production emissions", u: "https://github.com/adachis/green-film-comparison-tool/blob/main/research/streams/K_global_production_footprint.md" },
     { t: "Wan 2.1 and Wan 2.2 computational-efficiency tables", u: "https://github.com/Wan-Video/Wan2.1" },
     { t: "Artificial Analysis, text-to-video arena leaderboard", u: "https://artificialanalysis.ai/video/leaderboard/text-to-video" },
     { t: "The Spinoff, how Wētā rendered Avatar: The Way of Water in the cloud (2022)", u: "https://thespinoff.co.nz/business/08-12-2022/like-seeing-the-first-images-from-the-moon-how-weta-gave-avatar-2-its-visual-wow-factor" },
@@ -318,8 +318,8 @@ const DATA = {
     { t: "FAOSTAT, emissions totals (enteric fermentation)", u: "https://www.fao.org/faostat/en/#data/GT" },
     { t: "McKinsey and Global Fashion Agenda, Fashion on Climate (2020)", u: "https://globalfashionagenda.org/wp-content/uploads/2022/09/Fashion-on-Climate-Report-2020.pdf" },
     { t: "US Energy Information Administration, how much electricity an American home uses", u: "https://www.eia.gov/tools/faqs/faq.php?id=97&t=3" },
-    { t: "Our energy measurements of five open models on a base M4 Mac mini", u: "https://github.com/adachis/green-film-comparison-tool/blob/prompt-vs-camera/research/streams/J_mac_mini_measurements.md" },
-    { t: "Full research streams, calculations, and timing data", u: "https://github.com/adachis/green-film-comparison-tool/tree/prompt-vs-camera/research" },
+    { t: "Our energy measurements of five open models on a base M4 Mac mini", u: "https://github.com/adachis/green-film-comparison-tool/blob/main/research/streams/J_mac_mini_measurements.md" },
+    { t: "Full research streams, calculations, and timing data", u: "https://github.com/adachis/green-film-comparison-tool/tree/main/research" },
   ],
 
   /* ---------- Cost context ---------- */

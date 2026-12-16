@@ -5,7 +5,7 @@ dist/site/index.html  complete standalone document for any static web server
 """
 from pathlib import Path
 
-SITE_URL = "https://pvc.logira.cc/"
+SITE_URL = "https://pvp.logira.co/"
 FAVICON = (
     "data:image/svg+xml,"
     "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
