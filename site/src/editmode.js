@@ -333,9 +333,9 @@
     styleEl = document.createElement("style");
     styleEl.textContent = `
 [data-ck][contenteditable="true"]:hover,
-[data-ck][contenteditable="true"]:focus{outline:1px dashed var(--nt-accent);outline-offset:3px}
-[data-ck][contenteditable="true"][data-edit-changed="1"]{outline:1px solid var(--nt-accent);outline-offset:3px}
-[data-ck][contenteditable="true"][data-edit-conflict="1"]{outline:1px solid var(--nt-danger);outline-offset:3px}
+[data-ck][contenteditable="true"]:focus{outline:1px dashed var(--nt-accent);outline-offset:6px}
+[data-ck][contenteditable="true"][data-edit-changed="1"]{outline:1px solid var(--nt-accent);outline-offset:6px}
+[data-ck][contenteditable="true"][data-edit-conflict="1"]{outline:1px solid var(--nt-danger);outline-offset:6px}
 .pvp-edit-bar{position:fixed;right:16px;bottom:16px;z-index:1100;display:grid;gap:10px;padding:12px 14px;background:var(--nt-surface-raised);border:1px solid var(--nt-border-strong);border-radius:var(--nt-radius-lg);color:var(--nt-text-heading);font-family:var(--nt-font-text);font-size:var(--nt-fs-small);max-width:calc(100vw - 24px);box-shadow:0 12px 32px -12px rgba(0,0,0,.35)}
 .pvp-edit-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
 .pvp-edit-status{font-weight:600;line-height:1.35}
