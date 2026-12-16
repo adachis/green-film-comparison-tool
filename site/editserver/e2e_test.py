@@ -216,7 +216,9 @@ def main() -> int:
 
                 # Reload shows the new text.
                 page.reload(wait_until="networkidle")
-                assert page.locator('[data-ck="calculator.p1"]').inner_text() == new_static
+                # The browser collapses the two spaces after a sentence when it renders.
+                shown = page.locator('[data-ck="calculator.p1"]').inner_text()
+                assert " ".join(shown.split()) == " ".join(new_static.split()), shown
                 assert "The fireball is the small part." in page.locator('[data-ck="data:scenes.0.body.0"]').inner_text()
 
                 # 4. With edit server stopped, 2.2s Shift hold changes nothing on screen.
