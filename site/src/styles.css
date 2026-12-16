@@ -22,6 +22,7 @@
   --nt-border-ink:var(--nt-seed-ink);
   --nt-border-inverse:color-mix(in oklab,#f9fbf3 35%,transparent);
   --nt-focus:color-mix(in oklab,var(--nt-seed-accent) 70%,var(--nt-seed-ink));
+  --nt-danger:#c1121f;
   --nt-state-hover:color-mix(in oklab,var(--nt-seed-ink) 8%,transparent);
   --nt-input-bg:#fdfef9;
   --viz-ai:#008a7d; --viz-conv:#c98518; --viz-grid:color-mix(in oklab,var(--nt-seed-ink) 12%,var(--nt-seed-paper));
@@ -44,6 +45,7 @@
     --nt-text-heading:#e3ebdd; --nt-text-faint:#6f7a70; --nt-text-inverse:#eef3e8;
     --nt-text-inverse-muted:color-mix(in oklab,#eef3e8 70%,#0b100b);
     --nt-accent:#8fbd45; --nt-accent-strong:#a5cf5e; --nt-on-accent:#0f150f;
+    --nt-danger:#ff8a93;
     --nt-border-inverse:color-mix(in oklab,#eef3e8 25%,transparent);
     --nt-input-bg:#172017;
     --viz-ai:#24a090; --viz-conv:#bd8424; --viz-alt:#8f86d6; --viz-ref:#9aa19c;
@@ -56,6 +58,7 @@
   --nt-text-heading:#e3ebdd; --nt-text-faint:#6f7a70; --nt-text-inverse:#eef3e8;
   --nt-text-inverse-muted:color-mix(in oklab,#eef3e8 70%,#0b100b);
   --nt-accent:#8fbd45; --nt-accent-strong:#a5cf5e; --nt-on-accent:#0f150f;
+  --nt-danger:#ff8a93;
   --nt-border-inverse:color-mix(in oklab,#eef3e8 25%,transparent);
   --nt-input-bg:#172017;
   --viz-ai:#24a090; --viz-conv:#bd8424; --viz-alt:#8f86d6; --viz-ref:#9aa19c;

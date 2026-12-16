@@ -3,11 +3,14 @@
 dist/index.html       page body for embedding in a host page that supplies its own document skeleton
 dist/site/index.html  complete standalone document for any static web server
 """
+import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 
 SITE_URL = "https://pvp.logira.co/"
+EDIT_ENDPOINT = os.environ.get("PVP_EDIT_ENDPOINT") or "https://entropica.tailbf3956.ts.net:8444"
 FAVICON = (
     "data:image/svg+xml,"
     "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
@@ -21,7 +24,9 @@ subprocess.run([sys.executable, str(root / "tools" / "check_copy_keys.py")], che
 src = root / "src"
 html = (src / "index.html").read_text()
 css = (src / "styles.css").read_text()
-js = "\n".join((src / f).read_text() for f in ("data.js", "model.js", "app.js"))
+js = "\n".join(
+    (src / f).read_text() for f in ("data.js", "model.js", "app.js", "editmode.js")
+).replace("/*EDIT_ENDPOINT*/", json.dumps(EDIT_ENDPOINT))
 page = html.replace("/*STYLES*/", css).replace("/*SCRIPTS*/", js)
 
 out = root / "dist" / "index.html"
