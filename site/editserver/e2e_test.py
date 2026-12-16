@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 import shutil
 import socket
@@ -203,7 +204,7 @@ def main() -> int:
 
                 # Publish.
                 page.locator(".pvp-edit-btn.primary", has_text="Publish").click()
-                page.locator(".pvp-edit-status", has_text="Published").wait_for(state="visible", timeout=15000)
+                page.locator(".pvp-edit-status", has_text=re.compile(r"^Published")).wait_for(state="visible", timeout=15000)
 
                 after_count = int(
                     subprocess.check_output(["git", "rev-list", "--count", "HEAD"], cwd=repo, text=True).strip()
