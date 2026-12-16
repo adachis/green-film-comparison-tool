@@ -254,7 +254,7 @@ const DATA = {
     facts: [
       { fig: "2 billion+", text: "videos produced per month on average by Grok Imagine as of March 31, 2026, according to SpaceX's IPO roadshow." },
       { fig: "About 35,000 hours", text: "of generated video per day in one November study's model of 2026, using that study's average clip length." },
-      { fig: "59% and 21%", text: "in two separate Kapwing tests of the first 500 recommendations for new accounts, on TikTok and YouTube Shorts, respectively." },
+      { fig: "59% and 21%", text: "of the first 500 recommendations for a new account were AI-generated in two separate Kapwing tests, on TikTok and YouTube Shorts, respectively." },
     ],
   },
 

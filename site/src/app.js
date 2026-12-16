@@ -300,7 +300,7 @@
     const st = D.styles[f.style];
     notes.push(`At the usual ${fmtRatio(st.genPerFinished.lo)} to ${fmtRatio(st.genPerFinished.hi)} for projects like this, the AI footprint lands between ${co2Words(ai.co2AtTakes.lo)} and ${co2Words(ai.co2AtTakes.hi)} of CO2e.`);
     if (c.runtimeScale > 3 || c.runtimeScale < 0.34) notes.push(`The shoot figure is scaled from a typical project about ${sig(c.bench.minutes)} minutes long, so treat it as rough.`);
-    if (S.model === "seedance25" && S.res === "1080p") notes.push("Drafting at 480p and rendering only the keepers at 1080p cuts the AI footprint by 65–80%.");
+    if (S.model === "seedance25" && S.res === "1080p") notes.push("A 480p Seedance 2.5 draft costs about 18% as much as a direct 1080p render at list rates.  Drafting low and rendering only the keepers saves money, but cheap drafts can invite more drafts.");
     $("notes").innerHTML = notes.map((n) => `<li>${esc(n)}</li>`).join("");
 
     // Table: three columns, with each range under its value so it fits the panel

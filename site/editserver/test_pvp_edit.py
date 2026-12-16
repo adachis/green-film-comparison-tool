@@ -201,8 +201,8 @@ class HttpAndSaveTests(unittest.TestCase):
             "edits": [
                 {
                     "key": "foot.span2",
-                    "before": "Research as of September 25, 2026.  These are estimates, not disclosures.",
-                    "html": "Research as of September 25, 2026.  Updated footer note.",
+                    "before": "Research as of December 15, 2026.  The model energy figures are estimates.",
+                    "html": "Research as of December 15, 2026.  Updated footer note.",
                 },
                 {
                     "key": "data:scenes.0.title",
