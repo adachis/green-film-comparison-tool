@@ -1,7 +1,7 @@
 /* Every factor the calculator uses, with its range and where it comes from.
-   Research date: 2026-09-25.  The research folder in the repo holds the full sourcing. */
+   Research date: 2026-12-15.  The research folder in the repo holds the full sourcing. */
 const DATA = {
-  asOf: "2026-09-25",
+  asOf: "2026-12-15",
 
   /* ---------- AI video models ----------
      gpuWh: GPU-only watt-hours per generated second at the model's reference resolution.
@@ -17,12 +17,13 @@ const DATA = {
       maxClip: 30,
       gpuWh: { lo: 5, c: 18, hi: 40 },
       resolutions: {
-        "480p": { resFactor: { lo: 0.35, c: 0.57, hi: 0.69 }, price: { lo: 0.06, c: 0.103, hi: 0.22 } },
-        "720p": { resFactor: { lo: 1, c: 1, hi: 1 }, price: { lo: 0.13, c: 0.231, hi: 0.47 } },
-        "1080p": { resFactor: { lo: 1.44, c: 1.76, hi: 2.87 }, price: { lo: 0.32, c: 0.569, hi: 1.16 } },
+        "480p": { resFactor: { lo: 0.35, c: 0.57, hi: 0.69 }, price: { lo: 0.06, c: 0.103, hi: 0.2205 } },
+        "720p": { resFactor: { lo: 1, c: 1, hi: 1 }, price: { lo: 0.13, c: 0.231, hi: 0.473 } },
+        "1080p": { resFactor: { lo: 1.44, c: 1.76, hi: 2.87 }, price: { lo: 0.32, c: 0.569, hi: 1.164 } },
+        "4K": { resFactor: { lo: 1.8, c: 4.66, hi: 17.4 }, price: { lo: 0.914, c: 0.914, hi: 1.84 } },
       },
       defaultRes: "720p",
-      note: "Energy is estimated from OpenRouter's Seedance 2.5 latency benchmark, a calibration against Seedance 1.5, and ByteDance's reported 70% gross margin.  ByteDance publishes no energy data.",
+      note: "Energy at 720p is estimated from reseller timing, comparison with Seedance 1.5, and a price and margin check.  Higher-resolution energy uses modeled scaling.  BytePlus offers 4K output and a separate 480p Draft workflow.",
     },
     minimaxH3: {
       label: "MiniMax H3",
@@ -41,16 +42,48 @@ const DATA = {
     minimaxH3Max: {
       label: "MiniMax H3 Max",
       maker: "MiniMax and fal",
-      region: "china",
+      region: "us",
       audio: "Native audio included",
       maxClip: 15,
       gpuWh: { lo: 0.6, c: 1.5, hi: 3.5 },
       resolutions: {
-        "480p": { resFactor: { lo: 0.3, c: 0.4, hi: 0.5 }, price: { lo: 0.027, c: 0.05, hi: 0.05 } },
+        "480p": { resFactor: { lo: 0.19, c: 0.3, hi: 0.5 }, price: { lo: 0.027, c: 0.05, hi: 0.05 } },
         "768p": { resFactor: { lo: 1, c: 1, hi: 1 }, price: { lo: 0.047, c: 0.08, hi: 0.08 } },
+        "1080p": { resFactor: { lo: 1.1, c: 1.25, hi: 1.6 }, price: { lo: 0.16, c: 0.16, hi: 0.16 } },
       },
       defaultRes: "768p",
-      note: "A distilled fast variant.  fal reports about 2.5 s of GPU time for a 5 s clip on its own hardware.",
+      note: "fal reports about 2.5 seconds of denoising for a five-second 768p clip.  Longer clips use more compute per generated second in fal's tests.  The actual serving facility is undisclosed, so we use a US data-center scenario.",
+    },
+    happywan: {
+      label: "HappyWan",
+      maker: "Alibaba",
+      region: "singapore",
+      audio: "Native audio included",
+      maxClip: 45,
+      gpuWh: { lo: 3, c: 10, hi: 35 },
+      resolutions: {
+        "480p": { resFactor: { lo: 0.35, c: 0.57, hi: 0.69 }, price: { lo: 0.041256, c: 0.05, hi: 0.05 } },
+        "720p": { resFactor: { lo: 1, c: 1, hi: 1 }, price: { lo: 0.082513, c: 0.1, hi: 0.1 } },
+        "1080p": { resFactor: { lo: 1.44, c: 1.76, hi: 2.87 }, price: { lo: 0.165025, c: 0.2, hi: 0.2 } },
+      },
+      defaultRes: "720p",
+      note: "GPU energy is a proxy estimate.  We use Alibaba Cloud's Singapore International endpoint as the grid scenario.  Input video adds a charge.",
+    },
+    pixverseV7: {
+      label: "PixVerse V7",
+      maker: "PixVerse",
+      region: "singapore",
+      audio: "Native audio included",
+      maxClip: 60,
+      gpuWh: { lo: 1, c: 5, hi: 19 },
+      resolutions: {
+        "480p": { resFactor: { lo: 0.35, c: 0.57, hi: 0.69 }, price: { lo: 0.0256, c: 0.035555555555555556, hi: 0.035555555555555556 } },
+        "720p": { resFactor: { lo: 1, c: 1, hi: 1 }, price: { lo: 0.0512, c: 0.07111111111111111, hi: 0.07111111111111111 } },
+        "1080p": { resFactor: { lo: 1.44, c: 1.76, hi: 2.87 }, price: { lo: 0.1024, c: 0.14222222222222222, hi: 0.14222222222222222 } },
+        "2K": { resFactor: { lo: 1.87, c: 2.64, hi: 6.06 }, price: { lo: 0.192, c: 0.26666666666666666, hi: 0.26666666666666666 } },
+      },
+      defaultRes: "720p",
+      note: "Energy is estimated from PixVerse's 480p timing disclosure and open-model benchmarks.  Up to 60 seconds is a beta option.  Singapore is a grid scenario because PixVerse does not report where this video runs.",
     },
   },
 
@@ -61,9 +94,10 @@ const DATA = {
   training: { lo: 0.01, c: 0.05, hi: 0.3 },           // share added for training the model, spread over its lifetime use
 
   regions: {
-    johor: { label: "Johor, Malaysia", why: "BytePlus serves Seedance to international users only from Johor.", grid: { lo: 0.497, c: 0.602, hi: 0.7 }, pue: { lo: 1.15, c: 1.3, hi: 1.5 }, wueOn: { lo: 0.12, c: 0.5, hi: 1.9 }, wueOff: { lo: 1.2, c: 1.7, hi: 3.9 } },
-    china: { label: "Mainland China", why: "MiniMax rents compute from Chinese clouds, mainly Alibaba Cloud.", grid: { lo: 0.404, c: 0.53, hi: 0.65 }, pue: { lo: 1.15, c: 1.3, hi: 1.5 }, wueOn: { lo: 0.14, c: 0.57, hi: 1.63 }, wueOff: { lo: 1.5, c: 3.0, hi: 6.0 } },
-    us: { label: "United States (hyperscale)", why: "Typical for US resellers such as fal.", grid: { lo: 0.35, c: 0.384, hi: 0.416 }, pue: { lo: 1.08, c: 1.12, hi: 1.2 }, wueOn: { lo: 0.12, c: 0.55, hi: 1.15 }, wueOff: { lo: 2.4, c: 3.1, hi: 5.0 } },
+    johor: { label: "Johor, Malaysia", why: "Johor is the BytePlus routing scenario used here.  Other Seedance API partners may serve the model elsewhere.", grid: { lo: 0.602, c: 0.74, hi: 0.8 }, pue: { lo: 1.15, c: 1.3, hi: 1.5 }, wueOn: { lo: 0.12, c: 0.5, hi: 1.9 }, wueOff: { lo: 1.2, c: 1.7, hi: 3.9 } },
+    china: { label: "Mainland China", why: "Mainland China is the grid scenario used for the direct MiniMax API.  MiniMax does not identify the data center for an individual request.", grid: { lo: 0.404, c: 0.53, hi: 0.65 }, pue: { lo: 1.15, c: 1.3, hi: 1.5 }, wueOn: { lo: 0.14, c: 0.57, hi: 1.63 }, wueOff: { lo: 1.5, c: 3.0, hi: 6.0 } },
+    us: { label: "United States (hyperscale)", why: "A US hyperscale grid scenario for provider routes whose facility has not been disclosed.", grid: { lo: 0.35, c: 0.384, hi: 0.416 }, pue: { lo: 1.08, c: 1.12, hi: 1.2 }, wueOn: { lo: 0.12, c: 0.55, hi: 1.15 }, wueOff: { lo: 2.4, c: 3.1, hi: 5.0 } },
+    singapore: { label: "Singapore (grid scenario)", why: "Alibaba Cloud offers a Singapore endpoint.  For PixVerse V7 this is an illustrative location.", grid: { lo: 0.35, c: 0.4, hi: 0.5 }, pue: { lo: 1.15, c: 1.3, hi: 1.5 }, wueOn: { lo: 0.12, c: 0.5, hi: 1.9 }, wueOff: { lo: 1.2, c: 1.7, hi: 3.9 } },
     nordics: { label: "Nordics", why: "A low-carbon grid, for comparison.", grid: { lo: 0.028, c: 0.045, hi: 0.114 }, pue: { lo: 1.08, c: 1.12, hi: 1.2 }, wueOn: { lo: 0.02, c: 0.09, hi: 0.3 }, wueOff: { lo: 1.5, c: 4.5, hi: 6.7 } },
   },
 
@@ -74,7 +108,7 @@ const DATA = {
     microdrama: { label: "Industrial micro-drama", takes: "1–3 takes per kept shot", genPerFinished: { lo: 3, c: 5, hi: 8 }, laborDaysPerMin: 0.3, example: "Chinese AI short-drama studios, 2026" },
     solo: { label: "Prepared solo creator", takes: "2–4 takes per kept shot", genPerFinished: { lo: 4, c: 8, hi: 30 }, laborDaysPerMin: 0.45, example: "Lost Garden: 21 minutes in 75 hours" },
     pro: { label: "Professional ad or music video", takes: "13–27 takes per kept shot", genPerFinished: { lo: 30, c: 80, hi: 110 }, laborDaysPerMin: 5, example: "Kalshi NBA Finals ad: 300–400 generations for 15 clips" },
-    feature: { label: "AI feature film", takes: "About 64 takes per kept shot", genPerFinished: { lo: 60, c: 160, hi: 250 }, laborDaysPerMin: 2.2, example: "Hell Grind: 61,000 generations for 960 shots in 95 minutes" },
+    feature: { label: "AI feature film", takes: "About 64 takes per kept shot", genPerFinished: { lo: 60, c: 160, hi: 250 }, laborDaysPerMin: 2.2, example: "Hell Grind: 61,000 reported generations for 960 shots.  Sanxingdui: Future Past: nearly 100 people and more than RMB 10 million reported." },
     flagship: { label: "Flagship brand campaign", takes: "Hundreds to thousands of takes per kept shot", genPerFinished: { lo: 500, c: 2000, hi: 6000 }, laborDaysPerMin: 1000, example: "Coca-Cola 2025: 70,000 clips for about 20 shots" },
   },
 
@@ -93,24 +127,24 @@ const DATA = {
   },
   pearToFull: { lo: 1.15, c: 1.3, hi: 1.5 },   // assumption: the US benchmark leaves out food, materials, waste, post, and flight RF
 
-  /* ---------- Bottom-up factors for a custom shoot (UK DESNZ 2025 unless noted) ---------- */
+  /* ---------- Bottom-up factors for a custom shoot (UK DESNZ 2026 unless noted) ---------- */
   factors: {
-    flightLongEconomy: 0.117 + 0.0246,   // kg per passenger-km with radiative forcing, plus upstream fuel
-    flightLongBusiness: 0.3394 + 0.0714,
-    flightShortEconomy: 0.126 + 0.025,
-    carKm: 0.167 + 0.04,                  // average car per km, plus upstream fuel
-    vanKm: 0.279,
-    truckKm: 0.495,
-    dieselKgPerL: 2.66 + 0.62,
+    flightLongEconomy: 0.14165,   // kg per passenger-km with radiative forcing, plus upstream fuel
+    flightLongBusiness: 0.41077,
+    flightShortEconomy: 0.14825,
+    carKm: 0.2099,                  // average car per km, plus upstream fuel
+    vanKm: 0.25716,
+    truckKm: 0.49944,
+    dieselKgPerL: 3.28564,
     dieselKwhPerL: 9.93,
     genLPerDay: { small: 88, large: 230 },
-    gridKgPerKwh: { uk: 0.177, us: 0.35, ladwp: 0.229, eu: 0.21 },
+    gridKgPerKwh: { uk: 0.13096, us: 0.35, ladwp: 0.229, eu: 0.21 },
     hotelNight: { uk: 10.4, us: 16.1, canada: 7.4, france: 6.7, southAfrica: 51.4, japan: 39 },
     mealKg: { mixed: 2.7, vegetarian: 0.8, beef: 9.9 },
     timberKgPerT: 269.5,
     steelKgPerT: 3824,
     landfillWoodKgPerT: 925,
-    waterLPerPersonDay: 94,               // Raised by Wolves S2, the only published production water figure
+    waterLPerPersonDay: 94,               // Raised by Wolves S2, a published production water figure
     vfxShotKwh: { simple: 150, typical: 1500, hero: 5000 },
     vfxGrid: 0.35,
   },
@@ -195,7 +229,7 @@ const DATA = {
       { key: "indieFr", label: "French indie feature, average", kg: 271000, once: true, src: "Ecoprod Carbon'Clap 2024, from films with an average budget of €7.0M" },
       { key: "tentpole", label: "One studio tentpole", kg: 3177200, once: true, src: "Sustainable Entertainment Alliance 2023–24, raised 1.3× to full footprint" },
       { key: "ukScreen", label: "UK TV production, 2024", kg: 174437000, src: "BAFTA albert ACCELERATE 2025: 2,540 footprints, most UK TV and few UK features" },
-      { key: "netflix", label: "Netflix's production footprint, 2024", kg: 425000000, src: "Netflix 2024 ESG report: 1,037,226 t total, 41% from production" },
+      { key: "netflix", label: "Netflix's production footprint, 2025", kg: 433000000, src: "Netflix 2025 ESG report: 37% of 1,170,824 metric tons on a target basis, rounded." },
       { key: "worldScreen", label: "All film and TV production worldwide", kg: { lo: 2.0e9, c: 3.5e9, hi: 6.5e9 }, src: "Our estimate from UK, US, French, and Netflix data, 2024.  Production only: no VFX rendering, distribution, or streaming" },
       // Other parts of the economy, for scale (gray).  Cars, flights, and cement count CO2 only.
       { key: "cars", label: "Cars and motorcycles, worldwide", kg: { lo: 3.3e12, c: 3.4e12, hi: 3.5e12 }, cls: "ref", src: "IEA World Energy Outlook 2025 for cars in 2024, plus an estimate for motorcycles.  Tailpipe CO2 only, not fuel production" },
@@ -206,21 +240,21 @@ const DATA = {
     ],
     // Disclosed volume, early 2026: 300–550 million generated seconds a day across platforms that
     // publish counts.  lo: 300 M s/day at 2 Wh/s; c: about 1.5 TWh a year; hi: 550 M s/day at Seedance 720p.
-    world: { label: "All disclosed AI video, 2026", kg: { lo: 0.09e9, c: 0.6e9, hi: 4.4e9 } },
+    world: { label: "Early 2026 AI-video scenario", kg: { lo: 0.09e9, c: 0.6e9, hi: 4.4e9 } },
     prose: [
-      "The calculator compares one production to one production.  That's the right question for a filmmaker, but it misses what makes generative video different.  Almost anyone can make it.  Shooting a scene takes a crew, a budget, and weeks of planning.  Generating one just takes a text box and a subscription, so people generate way more video than anyone would ever shoot, and a lot of it is never watched by anyone.",
-      "One person generating a minute of Seedance 2.5 a day for a year emits about 480 kg of CO2e, around a ninth of a UK resident's yearly footprint.  That doesn't really register on its own.  Scale changes the picture.  About 310 people going at that pace match a typical indie feature every year, about 6,600 match a studio tentpole, and about 7 million match all of the film and TV production in the world.",
-      "The platforms that publish counts generated about 300–550 million seconds of video a day in early 2026 (the same as 5–9 million people making a minute each), and xAI says Grok Imagine alone made 1.2 billion videos in 30 days.  Most of that runs on lighter models than Seedance, though.  At an average of 10 Wh per generated second, it comes out to roughly 600,000 metric tons of CO2e a year, more than Netflix's whole production slate.  If it all used as much energy as Seedance, it'd be 2.4–4.4 million metric tons, about as much as all the world's film and TV production.",
-      "The fair comparison is all of filmmaking against all of AI video, and on that count filmmaking is still bigger.  Nobody publishes a global total, so we estimated one from UK, US, French, and Netflix data.  It comes out to roughly 2–6.5 million metric tons of CO2e a year for all film and TV production, with about 3.5 million at the center.  The AI video we know about is about a sixth of that, or about a quarter of scripted film and TV alone.",
-      "So AI video hasn't overtaken filmmaking, and shot for shot it's usually lighter.  But a one-to-one comparison buries the lede.  In roughly two years, AI video has added a footprint about three times the size of all UK TV production, and almost none of it is actually film.  The problem isn't filmmakers using AI.  It's that anyone can now generate a film, or a thousand clips, whenever they want.",
-      "Both sides are going to change.  Generation keeps growing, and cheaper tiers speed that up (MiniMax's monthly generations rose 653% after it launched a new model and a cheaper Fast tier).  Each generated second will probably take less energy as models get leaner and hardware improves, but nobody can say yet whether efficiency will outrun volume, so the chart just shows what's disclosed today.",
-      "A lot of it is barely watched.  No platform publishes how much of what it generates actually gets posted, but professionals only keep one generated second in 57–107.  Also, Volcano Engine (ByteDance's cloud business) says Seedance use peaked on weekends, when people play, until its 2.0 release.  In China, more than 95% of the 128,000 micro-dramas launched in early 2026 were AI-made, and only 0.117% of AI animated dramas reach 100 million plays.",
-      "Views change the math, too.  A studio tentpole spreads about 3,200 metric tons across something like 100 million viewers, roughly 15 grams per hour watched.  A ten-second clip generated five times over and watched by 20 people comes out to about 20 kg per hour watched, more than 1,000 times worse.  Video that nobody watches has no audience to spread its footprint across at all.",
+      "The calculator compares two ways of making one production.  Access changes the bigger picture.  People can generate clips without a shoot, and there is no reliable global count of how many of those clips are posted or watched.",
+      "One person generating a minute of Seedance 2.5 a day for a year comes to about 590 kg of CO2e in our Johor scenario.  At that pace, about 250 people match a typical indie feature, about 5,400 match a studio tentpole, and about 6 million match our annual estimate for world film and TV production.",
+      "An early-2026 scenario for a group of platforms came to 300–550 million generated seconds a day using reports from different periods.  SpaceX later reported that Grok Imagine alone averaged more than 2 billion videos per month as of March 31.  A November study counted variants differently and estimated about 7.2 billion single-output videos in 2026, or about 130 million generated seconds a day at its average clip length.",
+      "Our estimate for all film and TV production is roughly 2–6.5 million metric tons of CO2e a year, with 3.5 million at the center.  The November study estimated about 124,000 metric tons for AI video generation in 2026, with a range of about 24,000–409,000 metric tons.  That study includes training and storage, and its reference model leaves out audio and playback.  Its midpoint is about 4% of our film and TV estimate.",
+      "On the central estimates, AI video is still smaller than film and TV production.  The comparison depends on how many clips people generate, how much computing each clip takes, and how much of that work would otherwise have been shot.",
+      "MiniMax reported that monthly video generations rose about 653% from June to November 2025, when it launched newer, faster tiers.  The November 2026 study found that efficiency and generation volume both matter when estimating future emissions.",
+      "TikTok said it had labeled more than 3 billion videos as AI-generated or significantly AI-edited by October 2026.  A November study classified about 8% of the posts sampled from Revid's TikTok index as AI-generated.  The two numbers count different populations.  Neither tells us what share of all generated clips gets posted or watched.",
+      "Views change how the same footprint is spread across an audience.  A 130-minute tentpole with a footprint of about 3,200 metric tons and 100 million complete views comes to about 15 grams per hour watched.  A ten-second AI clip generated five times and watched all the way through by 20 people comes to about 24 kg per hour watched in our Seedance 2.5 scenario.  Both examples use illustrative audiences.",
     ],
     facts: [
-      { fig: "1.2 billion", text: "videos generated with Grok Imagine in 30 days, by xAI's own count (February 2026)." },
-      { fig: "85,000+ hours", text: "of AI video generated each day on platforms that publish counts, more than the world's entire yearly output of fiction features (about 23,000 hours)." },
-      { fig: "59%", text: "of a new TikTok account's For You feed was AI-generated in Kapwing's test.  On YouTube Shorts, it was 21%." },
+      { fig: "2 billion+", text: "videos produced per month on average by Grok Imagine as of March 31, 2026, according to SpaceX's IPO roadshow." },
+      { fig: "About 35,000 hours", text: "of generated video per day in one November study's model of 2026, using that study's average clip length." },
+      { fig: "59% and 21%", text: "in two separate Kapwing tests of the first 500 recommendations for new accounts, on TikTok and YouTube Shorts, respectively." },
     ],
   },
 
@@ -230,9 +264,9 @@ const DATA = {
      our Mac mini run: Wan's own RTX 4090 time and ML.ENERGY's H100 energy are for 50 steps. */
   localCompare: {
     cloud: [
-      { model: "seedance25", res: "720p", label: "Seedance 2.5 · cloud", tip: "Seedance 2.5 at 720p, run in ByteDance's data center in Johor, Malaysia" },
-      { model: "minimaxH3", res: "768p", label: "MiniMax H3 · cloud", tip: "MiniMax H3 at 768p, run in a data center in China" },
-      { model: "minimaxH3Max", res: "768p", label: "MiniMax H3 Max · cloud", tip: "MiniMax H3 Max, a faster, stripped-down version, at 768p" },
+      { model: "seedance25", res: "720p", label: "Seedance 2.5 · cloud", tip: "Seedance 2.5 at 720p, using the Johor, Malaysia grid and data-center scenario." },
+      { model: "minimaxH3", res: "768p", label: "MiniMax H3 · cloud", tip: "MiniMax H3 at 768p, using the Mainland China grid and data-center scenario." },
+      { model: "minimaxH3Max", res: "768p", label: "MiniMax H3 Max · cloud", tip: "MiniMax H3 Max at 768p on fal, using a US hyperscale grid and data-center scenario." },
       { gpuWh: { lo: 2.13, c: 2.17, hi: 2.25 }, region: "us", label: "Small Wan model · data center", tip: "The small Wan 2.1 model at 832×480 on one data-center H100 chip, from ML.ENERGY's measurement, adjusted to match our Mac mini test settings and including servers and cooling" },
     ],
     local: [
@@ -251,7 +285,7 @@ const DATA = {
     ["MiniMax H3 chip energy, 768p", "7 Wh/s", "2–20", "MiniMax's H3 speed test, adjusted for the shortcuts it uses in its own service"],
     ["Rest of the server and idle machines", "1.43×", "1.15–2.1×", "Google's August 2025 serving study"],
     ["Data-center cooling and power overhead (PUE), Johor and China", "1.3", "1.15–1.5", "Operator reports and regional surveys"],
-    ["Power grid, Johor (Seedance international service)", "602 g/kWh", "497–700", "Ember 2026"],
+    ["Power grid, Johor (Peninsular Malaysia)", "740 g/kWh", "602–800", "Malaysia Energy Commission, provisional 2024; modeled sensitivity"],
     ["Power grid, China (MiniMax)", "530 g/kWh", "404–650", "China MEE 2023 national factor"],
     ["Cooling water at the data center, Johor", "0.5 L per kWh of computing", "0.12–1.9", "EcoLogits, Li et al., AWS, and Microsoft"],
     ["Water used to make the electricity, Johor", "1.7 L/kWh", "1.2–3.9", "EcoLogits and WRI"],
@@ -260,15 +294,18 @@ const DATA = {
     ["Seedance 2.5 price, 720p", "$0.231/s", "$0.13–$0.47", "BytePlus list, subscriptions, and resellers"],
     ["MiniMax H3 price, 768p", "$0.08/s", "$0.047–$0.10", "MiniMax list, subscriptions, and Runway"],
     ["US studio benchmark to full footprint", "1.3×", "1.15–1.5×", "Our assumption from albert and AdGreen category shares"],
-    ["Diesel", "3.28 kg/L", "", "UK DESNZ 2025, including fuel production"],
-    ["Long-haul flight, economy", "0.142 kg per passenger-km", "", "UK DESNZ 2025, including high-altitude warming and fuel production"],
-    ["Long-haul flight, business", "0.411 kg per passenger-km", "", "UK DESNZ 2025"],
-    ["Hotel night, US", "16.1 kg", "6.7–51.4 by country", "UK DESNZ 2025"],
+    ["Diesel", "3.29 kg/L", "", "UK DESNZ 2026, mineral diesel including fuel production"],
+    ["Long-haul flight, economy", "0.142 kg per passenger-km", "", "UK DESNZ 2026, including high-altitude warming and fuel production"],
+    ["Long-haul flight, business", "0.411 kg per passenger-km", "", "UK DESNZ 2026, including high-altitude warming and fuel production"],
+    ["Hotel night, US", "16.1 kg", "6.7–51.4 across the six countries shown", "UK DESNZ 2026"],
     ["Meal", "2.7 kg mixed", "0.8 vegetarian, 9.9 beef", "WRAP and DEFRA"],
-    ["Production water", "94 L per person per day", "", "<i>Raised by Wolves</i> season 2, the only published figure"],
+    ["Production water", "94 L per person per day", "", "One published production case, <i>Raised by Wolves</i> season 2"],
     ["VFX shot rendering", "1,500 kWh typical", "150–5,000", "Weta, DreamWorks, and render-farm disclosures"],
     ["All film and TV production worldwide", "3.5 million t CO2e a year", "2.0–6.5 million", "Our estimate from albert, the Sustainable Entertainment Alliance, Carbon'Clap, Netflix, BFI, Ampere, and WIPO data"],
     ["AI artist day rate", "$450", "$250–$1,000", "Freelance rate surveys, 2026"],
+    ["PixVerse V7 chip energy, 720p", "5 Wh/s", "1–19", "Estimate from PixVerse timing, published GPU benchmarks, and price sensitivity"],
+    ["HappyWan chip energy, 720p", "10 Wh/s", "3–35", "Estimate from reseller timing, published GPU benchmarks, and price sensitivity"],
+    ["Seedance 2.5 4K resolution scaling", "4.66×", "1.8–17.4×", "Estimated from pixel scaling and uncertainty in the serving pipeline"],
   ],
 
   /* ---------- Sources ---------- */
@@ -278,25 +315,25 @@ const DATA = {
     { t: "OpenRouter, Seedance 2.5 model page and latency data", u: "https://openrouter.ai/bytedance/seedance-2.5" },
     { t: "ML.ENERGY leaderboard, text-to-video tasks", u: "https://ml.energy/leaderboard/data/tasks/text-to-video.json" },
     { t: "MiniMax H3 open-weight release and benchmark", u: "https://github.com/MiniMax-AI/MiniMax-H3" },
-    { t: "BytePlus ModelArk pricing and region documentation", u: "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/ModelArk/1569618" },
+    { t: "BytePlus, Seedance 2.5 pricing and Draft Mode", u: "https://ai.byteplus.com/resources/seedance-2-5-api-pricing-draft-mode-and-2-5-flash-how-to-cut-ai-video-iteration-costs-by-up-to-77" },
     { t: "EcoLogits video generation methodology", u: "https://ecologits.ai/latest/methodology/video_generation/" },
     { t: "Li et al., \"Making AI Less Thirsty\" (arXiv 2304.03271)", u: "https://arxiv.org/abs/2304.03271" },
     { t: "Ember, Global Electricity Review 2026", u: "https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf" },
     { t: "BAFTA albert, ACCELERATE 2025 report", u: "https://baftaalbert.org/wp-content/uploads/2026/04/ACCELERATE-2025-BAFTA-albert-report.pdf" },
-    { t: "Sustainable Entertainment Alliance and Green Production Guide research", u: "https://greenproductionguide.com/industry-resources/research" },
+    { t: "Sustainable Entertainment Alliance research", u: "https://www.sustainableentertainmentalliance.org/" },
     { t: "AdGreen 2025 update review", u: "https://cdn.prod.website-files.com/66797978774108bfe3dddcde/686bda7bf91f06a9fbc55ebc_AdGreen%202025%20Update%20Review%20lo-res.pdf" },
     { t: "AdGreen methodology", u: "https://www.weareadgreen.org/methodology" },
     { t: "Ecoprod, Carbon'Clap and Ecoprod label report 2024", u: "https://ecoprod.com/wp-content/uploads/2025/04/english_RAPPORT-CARBONCLAP-ET-LABEL-ECOPROD-2024.pdf" },
-    { t: "UK DESNZ greenhouse gas conversion factors", u: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025" },
+    { t: "UK DESNZ greenhouse gas conversion factors, 2026", u: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026" },
     { t: "Netflix 2024 Environmental, Social, and Governance report", u: "https://s22.q4cdn.com/959853165/files/doc_downloads/2025/6/2024-Netflix-Environmental-Social-Governance-Report.pdf" },
     { t: "Sony Pictures, virtual production greenhouse gas analysis", u: "https://sonypicturesgreenerworld.com/sites/sonypicturesgreenerworld.com/files/2022-09/Sony%20Pictures_Virtual%20Production%20GHG%20Analysis_2022_2.pdf" },
     { t: "Hell Grind production coverage, CineD", u: "https://www.cined.com/hell-grind-the-95-minute-ai-feature-cannes-2026-says-it-never-screened/" },
-    { t: "Coca-Cola's 2025 AI holiday ad, VP Land", u: "https://www.vp-land.com/p/coca-cola-s-ai-holiday-ad-how-70-000-generated-clips-built-a-familiar-yet-new-commercial" },
+    { t: "Coca-Cola's 2025 AI holiday ad, VP Land", u: "https://www.vp-land.com/stories/coca-cola-s-ai-holiday-ad-how-70-000-generated-clips-built-a-familiar-yet-new-commercial" },
     { t: "House of David season 2 AI shots, VP Land", u: "https://www.vp-land.com/stories/house-of-david-season-2-used-253-ai-generated-shots-here-s-how-they-did-it" },
     { t: "Svedka's AI Super Bowl ad, The Hollywood Reporter", u: "https://www.hollywoodreporter.com/business/digital/svedka-super-bowl-ad-ai-watch-1236493612/" },
     { t: "Airbus H125 operating costs, Aviacost", u: "https://aviacost.com/aircraft-operating-cost-calculator/airbus-h125" },
     { t: "xAI, Grok Imagine 1.0 launch post (February 2026)", u: "https://x.com/grok/status/2018165333643997600" },
-    { t: "Google, Veo and Flow usage updates", u: "https://blog.google/technology/ai/veo-updates-flow/" },
+    { t: "Google, Veo and Flow usage updates", u: "https://blog.google/innovation-and-ai/products/veo-updates-flow/" },
     { t: "MiniMax full-year 2025 results", u: "https://www.minimax.io/news/minimax-global-announces-full-year-2025-financial-results" },
     { t: "Kapwing, AI slop report", u: "https://www.kapwing.com/blog/ai-slop-report-the-global-rise-of-low-quality-ai-videos/" },
     { t: "IEA, Key Questions on Energy and AI (2026)", u: "https://iea.blob.core.windows.net/assets/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf" },
@@ -305,7 +342,7 @@ const DATA = {
     { t: "WIPO, global film production count for 2024", u: "https://www.wipo.int/en/web/global-innovation-index/w/blogs/2026/lights-camera-records-global-film-production" },
     { t: "Ampere Analysis, global content spend", u: "https://www.ampereanalysis.com/insight/global-content-investment-to-hit-255bn-in-2026-as-streamers-cement-market-leadership" },
     { t: "Our estimate of global film and TV production emissions", u: "https://github.com/adachis/green-film-comparison-tool/blob/main/research/streams/K_global_production_footprint.md" },
-    { t: "Wan 2.1 and Wan 2.2 computational-efficiency tables", u: "https://github.com/Wan-Video/Wan2.1" },
+    { t: "Wan 2.1 computational-efficiency tables", u: "https://github.com/Wan-Video/Wan2.1" },
     { t: "Artificial Analysis, text-to-video arena leaderboard", u: "https://artificialanalysis.ai/video/leaderboard/text-to-video" },
     { t: "The Spinoff, how Wētā rendered Avatar: The Way of Water in the cloud (2022)", u: "https://thespinoff.co.nz/business/08-12-2022/like-seeing-the-first-images-from-the-moon-how-weta-gave-avatar-2-its-visual-wow-factor" },
     { t: "AWS, Avatar: The Way of Water and the future of filmmaking (2023)", u: "https://aws.amazon.com/blogs/media/avatar-the-way-of-water-and-the-future-of-filmmaking/" },
@@ -320,6 +357,15 @@ const DATA = {
     { t: "US Energy Information Administration, how much electricity an American home uses", u: "https://www.eia.gov/tools/faqs/faq.php?id=97&t=3" },
     { t: "Our energy measurements of five open models on a base M4 Mac mini", u: "https://github.com/adachis/green-film-comparison-tool/blob/main/research/streams/J_mac_mini_measurements.md" },
     { t: "Full research streams, calculations, and timing data", u: "https://github.com/adachis/green-film-comparison-tool/tree/main/research" },
+    { t: "Alibaba Cloud, From Brief to Final Cut: HappyWan Is Now Available", u: "https://www.alibabacloud.com/blog/from-brief-to-final-cut-happywan-is-now-available_603885" },
+    { t: "PixVerse Unveils V7", u: "https://pixverse.ai/en/blog/pixverse-unveils-v7" },
+    { t: "Measured from the feed, Coignion et al.", u: "https://arxiv.org/html/2611.17938v1" },
+    { t: "Netflix 2025 Environmental, Social & Governance Report", u: "https://downloads.ctfassets.net/4cd45et68cgf/4wE55CdOTayavbYsdmB16O/40151d21709e52b10b0905bcdb8ac736/2025_Netflix_Environmental_Social_Governance__ESG__Report_Final.pdf" },
+    { t: "Energy Commission of Malaysia, Provisional Grid Emission Factor 2022–2024", u: "https://myenergystats.st.gov.my/documents/d/guest/grid-emission-factor-gef-in-malaysia-2022-2024-provisional-" },
+    { t: "SEA, Greenhouse Gas Emissions in Sports Broadcasts", u: "https://cdn.sanity.io/files/pkrr84s9/production/524d2eb4989952604b15f86b7ff0856d177fd2d7.pdf" },
+    { t: "Wan 2.2 computational efficiency", u: "https://github.com/Wan-Video/Wan2.2" },
+    { t: "Kapwing TikTok AI Slop Report", u: "https://www.kapwing.com/resources/the-tiktok-ai-slop-report/" },
+    { t: "DESNZ 2026 revised flat-format greenhouse gas factors", u: "https://assets.publishing.service.gov.uk/media/6a6c9748862aaf18d9c62ac9/ghg-conversion-factors-2026-flat-format-revised.xlsx" },
   ],
 
   /* ---------- Cost context ---------- */
@@ -327,12 +373,12 @@ const DATA = {
 
   /* ---------- Everyday equivalents ---------- */
   equiv: {
-    carKmKg: 0.167,         // average car, kg CO2e per km
+    carKmKg: 0.16591,       // average car, kg CO2e per km
     phoneChargeWh: 15,      // one full smartphone charge, approximately
     showerL: 65,            // an 8-minute shower
     ukPersonYearT: 4.4,     // UK territorial CO2e per person per year
     usPersonYearT: 14.3,
-    usHomeKwhYear: 10791,   // average US home, 2022 (EIA); used for the rendering comparisons in the Method copy
+    usHomeKwhYear: 10491,   // average US residential utility customer, 2025 (EIA); used for the rendering comparisons in the Method copy
   },
 };
 if (typeof module !== "undefined") module.exports = DATA;
