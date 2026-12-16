@@ -327,16 +327,16 @@
     return M.scale(M.combine([p.co2Kg, sc.takes]), sc.seconds);
   }
   function buildScenes() {
-    $("sceneList").innerHTML = D.scenes.map((sc) => `
+    $("sceneList").innerHTML = D.scenes.map((sc, i) => `
       <details class="scene" id="scene-${sc.key}">
         <summary>
-          <div><h3>${esc(sc.title)}</h3><span class="hint">${sc.seconds} s of screen time · AI shooting ratio ${fmtRatio(sc.takes.c)}</span></div>
+          <div><h3 data-ck="data:scenes.${i}.title">${rich(sc.title)}</h3><span class="hint">${sc.seconds} s of screen time · AI shooting ratio ${fmtRatio(sc.takes.c)}</span></div>
           <span class="badge" data-badge></span>
           <span class="chev" aria-hidden="true">+</span>
         </summary>
         <div class="scene-body">
           <p class="scene-verdict" data-verdict></p>
-          <div class="measure">${sc.body.map((p) => `<p>${p}</p>`).join("")}<p class="hint" style="margin-top:14px">${esc(sc.cost)}</p></div>
+          <div class="measure">${sc.body.map((p, j) => `<p data-ck="data:scenes.${i}.body.${j}">${p}</p>`).join("")}<p class="hint" style="margin-top:14px" data-ck="data:scenes.${i}.cost">${rich(sc.cost)}</p></div>
           <div class="scene-chart">
             <div class="chart" data-chart></div>
             ${sceneVehicles[sc.key] ? `<label class="check"><input type="checkbox" data-veh> <span>${sceneVehicles[sc.key].text}</span></label>` : ""}
@@ -463,8 +463,8 @@
   }
   function initAccess() {
     const A = D.access;
-    $("accessProse").innerHTML = A.prose.map((p) => `<p>${p}</p>`).join("");
-    $("accessFacts").innerHTML = A.facts.map((f) => `<div><b>${f.fig}</b><p>${f.text}</p></div>`).join("");
+    $("accessProse").innerHTML = A.prose.map((p, j) => `<p data-ck="data:access.prose.${j}">${p}</p>`).join("");
+    $("accessFacts").innerHTML = A.facts.map((f, j) => `<div><b data-ck="data:access.facts.${j}.fig">${f.fig}</b><p data-ck="data:access.facts.${j}.text">${f.text}</p></div>`).join("");
     $("aPeople").addEventListener("input", renderAccess);
     $("aSecs").addEventListener("input", renderAccess);
   }
@@ -477,8 +477,8 @@
     $("heroWater").textContent = unitFmt.water(p.waterL.c);
     $("heroCost").textContent = "$" + p.price.c.toFixed(2);
 
-    $("styleTable").querySelector("tbody").innerHTML = Object.values(D.styles).map((s) =>
-      `<tr><td>${rich(s.label)}</td><td>${rich(s.takes)}</td><td class="num">${fmtRatio(s.genPerFinished.lo)} to ${fmtRatio(s.genPerFinished.hi)} (typical ${fmtRatio(s.genPerFinished.c)})</td><td>${rich(s.example)}</td></tr>`).join("");
+    $("styleTable").querySelector("tbody").innerHTML = Object.entries(D.styles).map(([k, s]) =>
+      `<tr><td data-ck="data:styles.${k}.label">${rich(s.label)}</td><td data-ck="data:styles.${k}.takes">${rich(s.takes)}</td><td class="num">${fmtRatio(s.genPerFinished.lo)} to ${fmtRatio(s.genPerFinished.hi)} (typical ${fmtRatio(s.genPerFinished.c)})</td><td data-ck="data:styles.${k}.example">${rich(s.example)}</td></tr>`).join("");
 
     $("factorTable").querySelector("tbody").innerHTML = D.factorTable.map((r) =>
       `<tr><td>${rich(r[0])}</td><td class="num">${rich(r[1])}</td><td class="num">${rich(r[2])}</td><td>${rich(r[3])}</td></tr>`).join("");

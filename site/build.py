@@ -4,6 +4,8 @@ dist/index.html       page body for embedding in a host page that supplies its o
 dist/site/index.html  complete standalone document for any static web server
 """
 from pathlib import Path
+import subprocess
+import sys
 
 SITE_URL = "https://pvp.logira.co/"
 FAVICON = (
@@ -15,6 +17,7 @@ FAVICON = (
 )
 
 root = Path(__file__).parent
+subprocess.run([sys.executable, str(root / "tools" / "check_copy_keys.py")], check=True)
 src = root / "src"
 html = (src / "index.html").read_text()
 css = (src / "styles.css").read_text()
