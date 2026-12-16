@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 MAX_BODY_BYTES = 256 * 1024
 MAX_EDITS = 500
 DEFAULT_ORIGIN = "https://pvp.logira.co"
-DEFAULT_AUTHOR = "Adam Dachis <github@toasterdog.com>"
+DEFAULT_AUTHOR = "Adam Dachis <327643+adachis@users.noreply.github.com>"
 
 STATIC_ALLOWED_TAGS = frozenset({"i", "em", "b", "strong", "small", "sup", "sub", "br", "a", "span"})
 DATA_ALLOWED_TAGS = frozenset({"i"})

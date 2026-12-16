@@ -130,7 +130,7 @@ class HttpAndSaveTests(unittest.TestCase):
             repo=self.repo,
             docroot=self.docroot,
             allowed_origins={"https://pvp.logira.co"},
-            author="Adam Dachis <github@toasterdog.com>",
+            author="Adam Dachis <327643+adachis@users.noreply.github.com>",
             dev=False,
         )
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), pvp_edit.make_handler(self.ctx))
@@ -243,7 +243,7 @@ class HttpAndSaveTests(unittest.TestCase):
             text=True,
             check=True,
         ).stdout
-        self.assertIn("Adam Dachis <github@toasterdog.com>|Adam Dachis <github@toasterdog.com>|", log)
+        self.assertIn("Adam Dachis <327643+adachis@users.noreply.github.com>|Adam Dachis <327643+adachis@users.noreply.github.com>|", log)
         self.assertIn("Edit site copy on the page\n\nfoot.span2\ndata:scenes.0.title", log)
 
         dirty = subprocess.run(

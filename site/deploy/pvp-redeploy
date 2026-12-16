@@ -8,7 +8,7 @@ DOCROOT=/home/pvp/htdocs/pvp.logira.co
 LOCK="$REPO/.git/pvp-edit.lock"
 AS_PVP="runuser -u pvp --"
 GIT=g
-g() { runuser -u pvp -- git -C "$REPO" -c "user.name=Adam Dachis" -c user.email=github@toasterdog.com "$@"; }
+g() { runuser -u pvp -- git -C "$REPO" -c "user.name=Adam Dachis" -c user.email=327643+adachis@users.noreply.github.com "$@"; }
 
 # Share the edit server's lock so a page save and a redeploy never overlap.
 $AS_PVP touch "$LOCK"
