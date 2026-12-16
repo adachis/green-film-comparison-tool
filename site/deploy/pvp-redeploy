@@ -1,0 +1,43 @@
+#!/bin/sh
+# Pull main from GitHub into entropica's checkout, keep page edits that have
+# not reached GitHub yet, rebuild, and install the page.  Run as root.
+set -eu
+
+REPO=/home/pvp/src/green-film-comparison-tool
+DOCROOT=/home/pvp/htdocs/pvp.logira.co
+LOCK="$REPO/.git/pvp-edit.lock"
+AS_PVP="runuser -u pvp --"
+GIT=g
+g() { runuser -u pvp -- git -C "$REPO" -c "user.name=Adam Dachis" -c user.email=github@toasterdog.com "$@"; }
+
+# Share the edit server's lock so a page save and a redeploy never overlap.
+$AS_PVP touch "$LOCK"
+exec 9>>"$LOCK"
+flock -w 120 9 || { echo "pvp-redeploy: edit lock busy" >&2; exit 1; }
+
+# The built pages are tracked; a build left over from a failed save is not a real change.
+$GIT checkout --quiet -- site/dist
+branch=$($GIT rev-parse --abbrev-ref HEAD)
+[ "$branch" = main ] || { echo "pvp-redeploy: checkout is on $branch, not main" >&2; exit 1; }
+if [ -n "$($GIT status --porcelain --untracked-files=no)" ]; then
+  echo "pvp-redeploy: checkout has uncommitted changes" >&2
+  exit 1
+fi
+
+before=$($GIT rev-parse HEAD)
+$GIT fetch --quiet origin main
+# Rebase drops local edit commits GitHub already has and keeps the rest on top.
+if ! $GIT rebase --quiet origin/main; then
+  $GIT rebase --abort || true
+  echo "pvp-redeploy: local page edits conflict with GitHub main; left at $before" >&2
+  exit 1
+fi
+
+$AS_PVP sh -c "cd $REPO && python3 site/build.py" >/dev/null
+out="$REPO/site/dist/site/index.html"
+grep -q '<title>Prompt vs. Production' "$out" || { echo "pvp-redeploy: built page has the wrong title" >&2; exit 1; }
+$AS_PVP cp "$out" "$DOCROOT/.index.html.new"
+$AS_PVP mv -f "$DOCROOT/.index.html.new" "$DOCROOT/index.html"
+
+systemctl try-restart pvp-edit.service || true
+echo "pvp-redeploy: $($GIT rev-parse --short HEAD) is live at https://pvp.logira.co/"

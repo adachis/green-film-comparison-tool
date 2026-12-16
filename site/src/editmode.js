@@ -438,16 +438,21 @@
     document.addEventListener("click", onEditClick, true);
 
     observer = new MutationObserver((mutations) => {
+      // Ignore the toolbar's own updates: updateToolbar() rewrites its text,
+      // which would otherwise trigger this observer again without end.
+      let prepared = false;
       for (const m of mutations) {
+        if (barEl && barEl.contains(m.target)) continue;
         for (const node of m.addedNodes) {
           if (node.nodeType !== 1) continue;
-          if (node.hasAttribute("data-ck")) prepareElement(node);
+          if (node.hasAttribute("data-ck")) { prepareElement(node); prepared = true; }
           for (const child of node.querySelectorAll("[data-ck]")) {
             prepareElement(child);
+            prepared = true;
           }
         }
       }
-      updateToolbar();
+      if (prepared) updateToolbar();
     });
     observer.observe(document.body, { childList: true, subtree: true });
 

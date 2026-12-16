@@ -336,7 +336,7 @@
         </summary>
         <div class="scene-body">
           <p class="scene-verdict" data-verdict></p>
-          <div class="measure">${sc.body.map((p, j) => `<p data-ck="data:scenes.${i}.body.${j}">${p}</p>`).join("")}<p class="hint" style="margin-top:14px" data-ck="data:scenes.${i}.cost">${rich(sc.cost)}</p></div>
+          <div class="measure">${sc.body.map((p, j) => `<p data-ck="data:scenes.${i}.body.${j}">${rich(p)}</p>`).join("")}<p class="hint" style="margin-top:14px" data-ck="data:scenes.${i}.cost">${rich(sc.cost)}</p></div>
           <div class="scene-chart">
             <div class="chart" data-chart></div>
             ${sceneVehicles[sc.key] ? `<label class="check"><input type="checkbox" data-veh> <span>${sceneVehicles[sc.key].text}</span></label>` : ""}
@@ -463,8 +463,8 @@
   }
   function initAccess() {
     const A = D.access;
-    $("accessProse").innerHTML = A.prose.map((p, j) => `<p data-ck="data:access.prose.${j}">${p}</p>`).join("");
-    $("accessFacts").innerHTML = A.facts.map((f, j) => `<div><b data-ck="data:access.facts.${j}.fig">${f.fig}</b><p data-ck="data:access.facts.${j}.text">${f.text}</p></div>`).join("");
+    $("accessProse").innerHTML = A.prose.map((p, j) => `<p data-ck="data:access.prose.${j}">${rich(p)}</p>`).join("");
+    $("accessFacts").innerHTML = A.facts.map((f, j) => `<div><b data-ck="data:access.facts.${j}.fig">${rich(f.fig)}</b><p data-ck="data:access.facts.${j}.text">${rich(f.text)}</p></div>`).join("");
     $("aPeople").addEventListener("input", renderAccess);
     $("aSecs").addEventListener("input", renderAccess);
   }
