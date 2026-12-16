@@ -329,7 +329,7 @@ details.more[open]>summary::before{content:"–"}
     <div class="hero">
       <div>
         <h1 data-ck="head.h11">Prompt vs. <span class="fade">production</span></h1>
-        <p class="hero-sub" data-ck="head.p1">This tool compares the environmental and financial costs of using several video generation models with those of conventional film production.  The calculator uses published production benchmarks and estimates of AI video generation.</p>
+        <p class="hero-sub" data-ck="head.p1">This tool lets you compare the environmental and financial costs of using top generative AI models to do the same work as a traditional film production.  Comparisons are made using published production benchmarks and estimated costs of AI-generated video.</p>
       </div>
       <div class="hero-stat">
         <span class="label" data-ck="head.span2">One second of AI-generated video (Seedance 2.5 at 720p)</span>
@@ -888,7 +888,7 @@ const DATA = {
     facts: [
       { fig: "2 billion+", text: "videos produced per month on average by Grok Imagine as of March 31, 2026, according to SpaceX's IPO roadshow." },
       { fig: "About 35,000 hours", text: "of generated video per day in one November study's model of 2026, using that study's average clip length." },
-      { fig: "59% and 21%", text: "in two separate Kapwing tests of the first 500 recommendations for new accounts, on TikTok and YouTube Shorts, respectively." },
+      { fig: "59% and 21%", text: "of the first 500 recommendations for a new account were AI-generated in two separate Kapwing tests, on TikTok and YouTube Shorts, respectively." },
     ],
   },
 
@@ -1411,7 +1411,7 @@ if (typeof module !== "undefined") module.exports = Model;
     const st = D.styles[f.style];
     notes.push(`At the usual ${fmtRatio(st.genPerFinished.lo)} to ${fmtRatio(st.genPerFinished.hi)} for projects like this, the AI footprint lands between ${co2Words(ai.co2AtTakes.lo)} and ${co2Words(ai.co2AtTakes.hi)} of CO2e.`);
     if (c.runtimeScale > 3 || c.runtimeScale < 0.34) notes.push(`The shoot figure is scaled from a typical project about ${sig(c.bench.minutes)} minutes long, so treat it as rough.`);
-    if (S.model === "seedance25" && S.res === "1080p") notes.push("Drafting at 480p and rendering only the keepers at 1080p cuts the AI footprint by 65–80%.");
+    if (S.model === "seedance25" && S.res === "1080p") notes.push("A 480p Seedance 2.5 draft costs about 18% as much as a direct 1080p render at list rates.  Drafting low and rendering only the keepers saves money, but cheap drafts can invite more drafts.");
     $("notes").innerHTML = notes.map((n) => `<li>${esc(n)}</li>`).join("");
 
     // Table: three columns, with each range under its value so it fits the panel
